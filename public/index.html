@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrackOIL — Huile d'Olive Marocaine Premium</title>
+<meta name="description" content="TrackOIL connecte les producteurs d'huile d'olive marocains avec les acheteurs du monde entier. Traçabilité complète, producteurs vérifiés.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#1e4d0a;--gm:#276010;--gl:#2f7212;--gd:#122e06;--gs:#e6f2d8;--gxs:#f2f8e8;
+  --gold:#b8820a;--goldb:#fef3d0;
+  --txt:#141f08;--txt2:#2d4a12;--mute:#5a7040;--border:#cce0aa;
+  --white:#fff;--bg:#f9fbf4;
+  --ff:'Playfair Display',Georgia,serif;--fb:'DM Sans',system-ui,sans-serif;
+  --radius:12px;--radius-lg:20px;
+}
+body{font-family:var(--fb);background:var(--white);color:var(--txt);overflow-x:hidden;line-height:1.6}
+img{display:block;width:100%;object-fit:cover}
+button,a{cursor:pointer;font-family:var(--fb);text-decoration:none}
+.hidden{display:none!important}
+
+/* ══ NAVBAR ══ */
+#nav{position:fixed;top:0;left:0;right:0;z-index:500;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;transition:all .35s}
+#nav.top{background:transparent}
+#nav.scrolled{background:rgba(255,255,255,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);box-shadow:0 2px 20px rgba(0,0,0,.06)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{width:38px;height:38px;background:var(--g);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-mark svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
+.logo-name{font-family:var(--ff);font-weight:900;font-size:22px;color:#fff;letter-spacing:-.02em;transition:color .3s}
+.logo-name span{color:#d4a843}
+#nav.scrolled .logo-name{color:var(--gd)}
+.nav-links{display:flex;gap:34px}
+.nav-link{font-size:14px;font-weight:500;color:rgba(255,255,255,.88);transition:color .2s;background:none;border:none;padding:0}
+#nav.scrolled .nav-link{color:var(--txt2)}
+.nav-link:hover{color:rgba(255,255,255,.55)}
+#nav.scrolled .nav-link:hover{color:var(--g)}
+.nav-r{display:flex;align-items:center;gap:10px}
+.btn-lang{display:flex;align-items:center;gap:5px;padding:7px 12px;border:1.5px solid rgba(255,255,255,.3);border-radius:8px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.9);font-size:13px;font-weight:500;transition:all .3s;position:relative}
+#nav.scrolled .btn-lang{border-color:var(--border);background:#fff;color:var(--txt2)}
+.lang-dd{position:absolute;top:calc(100% + 8px);right:0;background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.12);min-width:130px;display:none}
+.lang-dd.open{display:block}
+.lang-opt{width:100%;display:flex;align-items:center;gap:8px;padding:10px 14px;border:none;background:#fff;font-size:13px;color:var(--txt2);transition:background .15s}
+.lang-opt:hover,.lang-opt.sel{background:var(--gxs);color:var(--g);font-weight:600}
+.btn-in{padding:8px 18px;border:1.5px solid rgba(255,255,255,.55);border-radius:8px;background:transparent;color:#fff;font-size:13px;font-weight:500;transition:all .2s}
+#nav.scrolled .btn-in{border-color:var(--border);color:var(--txt2)}
+.btn-cta-nav{padding:9px 22px;border-radius:8px;border:none;background:var(--g);color:#fff;font-size:13px;font-weight:700;transition:all .2s}
+.btn-cta-nav:hover{background:var(--gm);transform:translateY(-1px)}
+.mobile-menu-btn{display:none;padding:8px;background:none;border:none;color:#fff}
+#nav.scrolled .mobile-menu-btn{color:var(--txt)}
+
+/* ══ HERO ══ */
+#hero{position:relative;height:100vh;min-height:620px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=1800&h=1000&fit=crop&q=80') center/cover no-repeat}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(175deg,rgba(8,18,4,.6) 0%,rgba(8,18,4,.42) 45%,rgba(8,18,4,.68) 100%)}
+.hero-inner{position:relative;z-index:2;max-width:880px;padding:0 24px}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.88);font-size:12px;font-weight:600;padding:7px 18px;border-radius:30px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:32px;backdrop-filter:blur(6px)}
+.hero-pill span{width:6px;height:6px;background:#7fcf40;border-radius:50%;display:inline-block}
+.hero-h1{font-family:var(--ff);font-weight:900;font-size:clamp(3rem,7vw,5.8rem);color:#fff;line-height:1.04;letter-spacing:-.025em;margin-bottom:24px}
+.hero-h1 em{font-style:italic;color:#d4c876}
+.hero-p{font-size:clamp(15px,2vw,18px);color:rgba(255,255,255,.78);line-height:1.75;max-width:600px;margin:0 auto 44px}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hbtn1{display:inline-flex;align-items:center;gap:8px;padding:16px 36px;border-radius:var(--radius);border:none;background:var(--g);color:#fff;font-size:15px;font-weight:700;transition:all .25s}
+.hbtn1:hover{background:var(--gm);transform:translateY(-3px);box-shadow:0 10px 30px rgba(30,77,10,.45)}
+.hbtn2{display:inline-flex;align-items:center;gap:8px;padding:15px 32px;border-radius:var(--radius);border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-size:15px;font-weight:500;transition:all .2s}
+.hbtn2:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.hero-scroll{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.45);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:7px;animation:bob 2.2s ease-in-out infinite;z-index:2}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* ══ STATS ══ */
+#stats{background:var(--gd);display:flex}
+.stat{flex:1;padding:26px 16px;text-align:center;border-right:1px solid rgba(255,255,255,.08)}
+.stat:last-child{border-right:none}
+.stat-n{font-family:var(--ff);font-size:2.1rem;font-weight:700;color:#fff;margin-bottom:4px}
+.stat-l{font-size:11px;color:rgba(255,255,255,.5);letter-spacing:.06em;text-transform:uppercase}
+
+/* ══ SECTIONS ══ */
+.sec{padding:96px 48px}
+.sec-inner{max-width:1200px;margin:0 auto}
+.sec-eyebrow{display:inline-flex;align-items:center;gap:6px;background:var(--gxs);color:var(--g);font-size:11px;font-weight:700;padding:5px 13px;border-radius:20px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:14px}
+.sec-h2{font-family:var(--ff);font-weight:700;font-size:clamp(1.9rem,3.5vw,3rem);color:var(--txt);line-height:1.18;margin-bottom:12px}
+.sec-p{font-size:16px;color:var(--mute);line-height:1.75;max-width:540px}
+.rule{width:52px;height:3px;background:var(--g);border-radius:2px;margin:18px 0}
+
+/* ══ FILTERS ══ */
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:16px 20px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);margin:32px 0;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+.f-search{flex:1;min-width:180px;position:relative}
+.f-search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#9aad7a;pointer-events:none}
+.f-search input{width:100%;padding:10px 12px 10px 36px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:var(--fb);outline:none;background:#f9fbf4;color:var(--txt);transition:border-color .2s}
+.f-search input:focus{border-color:var(--g)}
+.f-sel{padding:10px 32px 10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:var(--fb);outline:none;background:#f9fbf4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%235a7040' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 10px center;appearance:none;color:var(--txt);cursor:pointer;transition:border-color .2s;min-width:170px}
+.f-sel:focus{border-color:var(--g)}
+.f-toggle{padding:10px 16px;border-radius:10px;border:1.5px solid var(--border);background:#fff;font-size:13px;font-weight:500;color:var(--txt2);transition:all .2s;white-space:nowrap}
+.f-toggle.on{background:var(--g);color:#fff;border-color:var(--g)}
+
+/* ══ PRODUCER CARDS ══ */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.pcard{background:#fff;border-radius:var(--radius-lg);border:1px solid var(--border);overflow:hidden;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;cursor:pointer}
+.pcard:hover{transform:translateY(-8px);box-shadow:0 24px 56px rgba(30,77,10,.14)}
+.pcard-img{height:210px;position:relative;overflow:hidden}
+.pcard-img img{height:100%;transition:transform .5s}
+.pcard:hover .pcard-img img{transform:scale(1.08)}
+.pcard-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,18,4,.58),transparent)}
+.pcard-tl{position:absolute;top:12px;left:12px;display:flex;gap:5px}
+.pcard-tr{position:absolute;top:12px;right:12px;display:flex;gap:5px}
+.bdg-v{display:inline-flex;align-items:center;gap:4px;background:rgba(14,40,5,.82);color:#a8e06a;font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;backdrop-filter:blur(4px)}
+.bdg-c{display:inline-flex;align-items:center;gap:4px;background:rgba(7,28,58,.82);color:#93c5fd;font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;backdrop-filter:blur(4px)}
+.type-tag{background:rgba(0,0,0,.45);color:#fff;font-size:10px;font-weight:600;padding:3px 8px;border-radius:7px;backdrop-filter:blur(4px)}
+.pcard-body{padding:18px 20px}
+.pcard-name{font-family:var(--ff);font-weight:700;font-size:17px;color:var(--txt);margin-bottom:2px;line-height:1.3}
+.pcard-person{font-size:13px;color:var(--mute);margin-bottom:6px}
+.pcard-loc{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mute);margin-bottom:10px}
+.pcard-desc{font-size:12px;color:#6b7855;line-height:1.65;margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.stars-row{display:flex;align-items:center;gap:7px;margin-bottom:16px}
+.stars{display:flex;gap:2px}
+.s{width:13px;height:13px;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.s.on{background:var(--gold)}
+.s.off{background:#d8e4c2}
+.rating-n{font-weight:700;font-size:13px;color:var(--txt2)}
+.rating-c{font-size:11px;color:var(--mute)}
+.pcard-foot{display:flex;gap:8px}
+.btn-prof{flex:1;padding:10px;border-radius:10px;border:none;background:var(--g);color:#fff;font-size:13px;font-weight:700;transition:all .2s}
+.btn-prof:hover{background:var(--gm)}
+.btn-fav{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.btn-fav:hover,.btn-fav.on{border-color:#f87171;background:#fff5f5}
+.btn-fav svg{width:16px;height:16px;fill:none;stroke:#9aad7a;transition:stroke .2s}
+.btn-fav.on svg{stroke:#ef4444;fill:#ef4444}
+
+/* ══ HOW IT WORKS ══ */
+#how{background:var(--bg)}
+.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;margin-top:56px}
+.how-item{text-align:center}
+.how-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;background:var(--gxs);color:var(--g);font-size:11px;font-weight:700;border-radius:50%;margin-bottom:12px}
+.how-icon{width:74px;height:74px;border-radius:22px;background:var(--g);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:30px;box-shadow:0 10px 24px rgba(30,77,10,.28)}
+.how-h{font-family:var(--ff);font-weight:700;font-size:19px;color:var(--txt);margin-bottom:9px}
+.how-p{font-size:14px;color:var(--mute);line-height:1.7}
+
+/* ══ TRUST ══ */
+#trust{background:var(--gd);padding:64px 48px}
+.trust-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.trust-card{display:flex;gap:16px;padding:22px;border-radius:16px;border:1px solid rgba(255,255,255,.07)}
+.trust-ic{width:50px;height:50px;border-radius:15px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.trust-h{font-weight:700;color:#fff;font-size:15px;margin-bottom:5px}
+.trust-p{font-size:13px;color:rgba(255,255,255,.45);line-height:1.6}
+
+/* ══ CTA BAND ══ */
+#cta-band{background:var(--g);padding:80px 48px;text-align:center}
+.cta-icon{font-size:52px;margin-bottom:20px}
+.cta-h{font-family:var(--ff);font-weight:700;font-size:clamp(1.9rem,3.5vw,2.8rem);color:#fff;margin-bottom:14px}
+.cta-p{color:rgba(255,255,255,.68);font-size:16px;line-height:1.75;max-width:520px;margin:0 auto 36px}
+.btn-cta-big{display:inline-flex;align-items:center;gap:10px;padding:17px 40px;border-radius:14px;background:#fff;border:none;color:var(--g);font-size:15px;font-weight:800;transition:all .22s;letter-spacing:-.01em}
+.btn-cta-big:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.2)}
+
+/* ══ PROFILE MODAL ══ */
+#pmodal{display:none;position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.65);backdrop-filter:blur(8px);overflow-y:auto;padding:64px 20px 40px}
+#pmodal.open{display:block}
+.pm-box{max-width:900px;margin:0 auto;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.3)}
+.pm-hero{position:relative;height:250px}
+.pm-hero img{height:100%}
+.pm-hero-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,.15))}
+.pm-back{position:absolute;top:14px;left:16px;display:flex;align-items:center;gap:7px;padding:7px 14px;border-radius:9px;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:13px;backdrop-filter:blur(4px)}
+.pm-hero-info{position:absolute;bottom:20px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px}
+.pm-farm{font-family:var(--ff);font-weight:700;font-size:clamp(1.5rem,3vw,2rem);color:#fff}
+.pm-person{color:rgba(255,255,255,.7);font-size:14px;margin-top:3px}
+.btn-contact-pm{display:flex;align-items:center;gap:8px;padding:11px 22px;border-radius:10px;border:none;background:var(--g);color:#fff;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap}
+.btn-contact-pm:hover{background:var(--gm)}
+.pm-body{display:grid;grid-template-columns:270px 1fr}
+.pm-side{padding:24px;border-right:1px solid var(--border);background:var(--bg)}
+.pm-main{padding:24px}
+.pm-sec-title{font-size:11px;font-weight:700;color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.pm-info-row{display:flex;gap:10px;font-size:13px;padding:8px 0;border-bottom:1px solid var(--border)}
+.pm-info-row:last-child{border-bottom:none}
+.pm-info-lbl{color:var(--mute);width:72px;flex-shrink:0;font-size:12px}
+.pm-info-val{color:var(--txt2);font-weight:500}
+.cert-ok{font-size:12px;color:#16a34a;display:flex;flex-direction:column;gap:6px}
+.cert-ok span{display:flex;align-items:center;gap:5px}
+.cert-no{background:#eff6ff;border-radius:8px;padding:10px 12px;font-size:12px;color:#1d4ed8;font-weight:500}
+.pm-tabs{display:flex;gap:3px;background:var(--bg);border-radius:12px;padding:4px;border:1px solid var(--border);margin-bottom:20px}
+.pm-tab{flex:1;padding:9px 12px;border:none;background:transparent;border-radius:9px;font-size:13px;font-weight:500;color:var(--mute);transition:all .2s;cursor:pointer}
+.pm-tab.active{background:var(--g);color:#fff;font-weight:700}
+.pr-row{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--border)}
+.pr-row:last-child{border-bottom:none}
+.pr-row img{width:88px;height:88px;border-radius:12px;flex-shrink:0;object-fit:cover}
+.pr-name{font-family:var(--ff);font-weight:700;font-size:15px;color:var(--txt);margin-bottom:4px}
+.pr-desc{font-size:12px;color:var(--mute);line-height:1.6;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pr-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.ptag{font-size:10px;font-weight:600;padding:3px 8px;border-radius:6px}
+.ptag-g{background:var(--gxs);color:var(--g)}
+.ptag-y{background:#fef9e8;color:#92600a}
+.ptag-b{background:#eff6ff;color:#1d4ed8}
+.pr-price{font-family:var(--ff);font-weight:700;color:var(--g);font-size:16px;flex-shrink:0;white-space:nowrap}
+.pr-qty{font-size:11px;color:var(--mute);margin-top:2px}
+.btn-devis{margin-top:6px;padding:7px 14px;border-radius:8px;border:none;background:var(--g);color:#fff;font-size:12px;font-weight:600;cursor:pointer;transition:background .2s;white-space:nowrap}
+.btn-devis:hover{background:var(--gm)}
+.rev-item{padding:16px 0;border-bottom:1px solid var(--border)}
+.rev-item:last-child{border-bottom:none}
+.rev-hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.rev-user{font-weight:600;font-size:14px;color:var(--txt)}
+.rev-from{font-size:11px;color:var(--mute);margin-top:2px}
+.rev-txt{font-size:13px;color:#4b5563;line-height:1.65}
+.clients-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.client-card{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:var(--gxs)}
+.client-card span:first-child{font-size:20px}
+.client-name{font-size:13px;font-weight:500;color:var(--txt2)}
+
+/* ══ CONTACT MODAL ══ */
+#cmodal{display:none;position:fixed;inset:0;z-index:700;background:rgba(0,0,0,.68);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:24px}
+#cmodal.open{display:flex}
+.cm-box{background:#fff;border-radius:22px;padding:30px;width:100%;max-width:460px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.cm-h{font-family:var(--ff);font-weight:700;font-size:22px;color:var(--txt);margin-bottom:22px}
+.fl{display:block;font-size:12px;font-weight:600;color:var(--txt2);margin-bottom:5px;letter-spacing:.02em}
+.fi{width:100%;padding:11px 13px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:var(--fb);outline:none;background:#f9fbf4;color:var(--txt);transition:border-color .2s;margin-bottom:12px}
+.fi:focus{border-color:var(--g);background:#fff}
+textarea.fi{resize:none}
+.fi-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-send{width:100%;padding:13px;border-radius:10px;border:none;background:var(--g);color:#fff;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;margin-top:4px}
+.btn-send:hover{background:var(--gm)}
+.btn-ann{width:100%;padding:11px;border-radius:10px;border:1.5px solid var(--border);background:#fff;color:#6b7280;font-size:14px;cursor:pointer;margin-top:8px}
+.cm-ok{text-align:center;padding:36px 0}
+.cm-ok-icon{font-size:56px;margin-bottom:14px}
+.cm-ok-h{font-weight:700;color:var(--g);font-size:17px}
+.cm-ok-p{color:var(--mute);font-size:14px;margin-top:6px}
+
+/* ══ FOOTER ══ */
+footer{background:#0d1a06;padding:52px 48px 28px;color:#587040}
+.ft-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;max-width:1200px;margin:0 auto 36px}
+.ft-logo{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ft-logo .logo-mark{width:34px;height:34px;border-radius:9px}
+.ft-brand{font-family:var(--ff);font-weight:900;font-size:19px;color:#fff;letter-spacing:-.02em}
+.ft-brand span{color:#d4a843}
+.ft-desc{font-size:13px;line-height:1.75;max-width:270px;color:#4a6830}
+.ft-badges{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.ft-badge{font-size:10px;background:rgba(255,255,255,.06);padding:3px 9px;border-radius:6px;color:#4a6830}
+.ft-col-h{font-weight:700;color:rgba(255,255,255,.7);font-size:13px;margin-bottom:14px;letter-spacing:.03em}
+.ft-link{display:block;font-size:13px;color:#3d5520;margin-bottom:8px;text-decoration:none;transition:color .2s}
+.ft-link:hover{color:#7aad5a}
+.ft-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:20px;max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px}
+
+/* ══ MOBILE ══ */
+@media(max-width:900px){
+  #nav{padding:0 20px}
+  .nav-links{display:none}
+  .nav-r .btn-in{display:none}
+  .nav-r .btn-cta-nav{display:none}
+  .mobile-menu-btn{display:block}
+  .sec{padding:60px 20px}
+  #trust{padding:48px 20px}
+  #cta-band{padding:60px 20px}
+  footer{padding:40px 20px 20px}
+  .ft-grid{grid-template-columns:1fr;gap:28px}
+  .pm-body{grid-template-columns:1fr}
+  .pm-side{border-right:none;border-bottom:1px solid var(--border)}
+  #stats{flex-wrap:wrap}
+  .stat{min-width:50%}
+  .btn-cta-nav, .btn-in{font-size:12px;padding:7px 12px}
+}
+@media(max-width:600px){
+  .hero-h1{font-size:2.4rem}
+  .grid{grid-template-columns:1fr}
+  .fi-row{grid-template-columns:1fr}
+}
+
+/* ══ ANIMATIONS ══ */
+.fade-up{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.fade-up.vis{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- ══════════ NAVBAR ══════════ -->
+<nav id="nav" class="top">
+  <a class="logo" href="#">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="5" ry="9"/><path d="M12 3c-3 4-4 6-4 9" stroke-linecap="round"/></svg>
+    </div>
+    <span class="logo-name">Track<span>OIL</span></span>
+  </a>
+  <div class="nav-links">
+    <button class="nav-link" onclick="scrollToId('producers-sec')">Producteurs</button>
+    <button class="nav-link" onclick="scrollToId('how')">Comment ça marche</button>
+    <button class="nav-link" onclick="scrollToId('trust')">Confiance</button>
+  </div>
+  <div class="nav-r">
+    <div style="position:relative">
+      <button class="btn-lang" id="lbtn" onclick="toggleDD()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span id="lcur">🇫🇷 FR</span>
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="lang-dd" id="ldd">
+        <button class="lang-opt sel" onclick="setLang('fr','🇫🇷 FR')">🇫🇷 Français</button>
+        <button class="lang-opt" onclick="setLang('en','🇬🇧 EN')">🇬🇧 English</button>
+        <button class="lang-opt" onclick="setLang('ar','🇲🇦 AR')">🇲🇦 العربية</button>
+      </div>
+    </div>
+    <button class="btn-in" onclick="openContact('signin')">Se connecter</button>
+    <button class="btn-cta-nav" onclick="openContact('seller')">Devenir Vendeur</button>
+    <button class="mobile-menu-btn" id="mmbtn" onclick="toggleMobileMenu()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div id="mmenu" style="display:none;position:fixed;top:70px;left:0;right:0;z-index:490;background:rgba(255,255,255,.98);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:16px 20px;flex-direction:column;gap:4px">
+  <button onclick="scrollToId('producers-sec');toggleMobileMenu()" style="padding:11px 12px;border-radius:9px;border:none;background:transparent;text-align:left;font-size:14px;font-weight:500;color:var(--txt2);cursor:pointer">Producteurs</button>
+  <button onclick="scrollToId('how');toggleMobileMenu()" style="padding:11px 12px;border-radius:9px;border:none;background:transparent;text-align:left;font-size:14px;font-weight:500;color:var(--txt2);cursor:pointer">Comment ça marche</button>
+  <button onclick="scrollToId('trust');toggleMobileMenu()" style="padding:11px 12px;border-radius:9px;border:none;background:transparent;text-align:left;font-size:14px;font-weight:500;color:var(--txt2);cursor:pointer">Confiance</button>
+  <div style="display:flex;gap:8px;margin-top:8px">
+    <button onclick="openContact('signin');toggleMobileMenu()" style="flex:1;padding:10px;border-radius:9px;border:1.5px solid var(--border);background:#fff;font-size:13px;font-weight:600;color:var(--txt2);cursor:pointer">Se connecter</button>
+    <button onclick="openContact('seller');toggleMobileMenu()" style="flex:1;padding:10px;border-radius:9px;border:none;background:var(--g);color:#fff;font-size:13px;font-weight:700;cursor:pointer">Devenir Vendeur</button>
+  </div>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ov"></div>
+  <div class="hero-inner">
+    <div class="hero-pill"><span></span> Plateforme certifiée · Maroc · 2025</div>
+    <h1 class="hero-h1">Connecting Moroccan<br><em>Olive Oil Producers</em><br>to the World.</h1>
+    <p class="hero-p">Une plateforme digitale de confiance qui vérifie, classe et présente les producteurs d'huile d'olive marocains aux acheteurs nationaux et internationaux.</p>
+    <div class="hero-btns">
+      <button class="hbtn1" onclick="scrollToId('producers-sec')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Explorer les Producteurs
+      </button>
+      <button class="hbtn2" onclick="openContact('seller')">Devenir Vendeur</button>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    Scroll
+  </div>
+</section>
+
+<!-- ══════════ STATS ══════════ -->
+<div id="stats">
+  <div class="stat"><div class="stat-n">1 200+</div><div class="stat-l">Producteurs vérifiés</div></div>
+  <div class="stat"><div class="stat-n">8</div><div class="stat-l">Régions marocaines</div></div>
+  <div class="stat"><div class="stat-n">40+</div><div class="stat-l">Pays d'export</div></div>
+  <div class="stat"><div class="stat-n">5 000+</div><div class="stat-l">Produits premium</div></div>
+</div>
+
+<!-- ══════════ PRODUCERS ══════════ -->
+<section class="sec" id="producers-sec">
+  <div class="sec-inner">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px">
+      <div class="fade-up">
+        <div class="sec-eyebrow">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          Producteurs
+        </div>
+        <h2 class="sec-h2">Producteurs Oléicoles du Maroc</h2>
+        <p class="sec-p">Découvrez des producteurs authentiques, vérifiés par notre équipe sur le terrain.</p>
+        <div class="rule"></div>
+      </div>
+    </div>
+    <div class="filter-bar fade-up">
+      <div class="f-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="fsearch" placeholder="Rechercher producteur, région…" oninput="filterP()">
+      </div>
+      <select class="f-sel" id="freg" onchange="filterP()">
+        <option value="">Toutes les régions</option>
+        <option>Marrakech-Safi</option><option>Fès-Meknès</option>
+        <option>Souss-Massa</option><option>Tanger-Tétouan</option>
+        <option>Béni Mellal-Khénifra</option><option>Oriental</option>
+      </select>
+      <select class="f-sel" id="ftype" onchange="filterP()">
+        <option value="">Tous les produits</option>
+        <option value="olive_oil">🫙 Huile d'Olive</option>
+        <option value="olives">🫒 Olives de Table</option>
+      </select>
+      <button class="f-toggle" id="fcert" onclick="toggleCert()">✓ Certifiés seulement</button>
+    </div>
+    <div class="grid" id="pgrid"></div>
+    <div id="no-res" class="hidden" style="text-align:center;padding:64px;color:var(--mute)">
+      <div style="font-size:52px;margin-bottom:14px">🫒</div>
+      <p style="font-size:17px;font-weight:600;margin-bottom:6px">Aucun producteur trouvé</p>
+      <p style="font-size:14px">Essayez d'ajuster vos filtres</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ HOW IT WORKS ══════════ -->
+<section class="sec" id="how" style="background:var(--bg)">
+  <div class="sec-inner">
+    <div style="text-align:center;max-width:580px;margin:0 auto" class="fade-up">
+      <div class="sec-eyebrow" style="margin:0 auto 14px">Comment ça marche</div>
+      <h2 class="sec-h2" style="text-align:center">De la ferme à votre table,<br>en toute transparence.</h2>
+      <div class="rule" style="margin:18px auto"></div>
+    </div>
+    <div class="how-grid">
+      <div class="how-item fade-up"><div class="how-num">1</div><div class="how-icon">🔍</div><h3 class="how-h">Découvrir</h3><p class="how-p">Parcourez les profils vérifiés de Marrakech à Fès avec photos, certifications et avis acheteurs.</p></div>
+      <div class="how-item fade-up"><div class="how-num">2</div><div class="how-icon">🤝</div><h3 class="how-h">Connecter</h3><p class="how-p">Contactez directement les producteurs sans intermédiaire, demandez échantillons ou devis.</p></div>
+      <div class="how-item fade-up"><div class="how-num">3</div><div class="how-icon">🛡️</div><h3 class="how-h">Faire confiance</h3><p class="how-p">Système communautaire garantissant la qualité même sans certification officielle.</p></div>
+      <div class="how-item fade-up"><div class="how-num">4</div><div class="how-icon">📦</div><h3 class="how-h">Tracer</h3><p class="how-p">Traçabilité complète : région d'origine, année de récolte, méthode de production.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TRUST ══════════ -->
+<div id="trust">
+  <div class="trust-grid">
+    <div class="trust-card fade-up"><div class="trust-ic">🛡️</div><div><div class="trust-h">Producteurs Certifiés</div><div class="trust-p">ISO, Bio ou certifiés export UE vérifiés par notre équipe terrain.</div></div></div>
+    <div class="trust-card fade-up"><div class="trust-ic">⭐</div><div><div class="trust-h">Confiance Communautaire</div><div class="trust-p">Notes acheteurs pour les producteurs sans certificat — la qualité s'exprime.</div></div></div>
+    <div class="trust-card fade-up"><div class="trust-ic">🔍</div><div><div class="trust-h">Traçabilité Complète</div><div class="trust-p">Chaque produit : origine, récolte, méthode. Transparent pour les importateurs.</div></div></div>
+    <div class="trust-card fade-up"><div class="trust-ic">🌍</div><div><div class="trust-h">Export Mondial</div><div class="trust-p">Connectez-vous avec acheteurs en Europe, Golfe et Amérique directement.</div></div></div>
+  </div>
+</div>
+
+<!-- ══════════ CTA ══════════ -->
+<div id="cta-band">
+  <div class="cta-icon">🫒</div>
+  <h2 class="cta-h">Prêt à présenter vos produits au monde?</h2>
+  <p class="cta-p">Rejoignez 1 200+ producteurs marocains connectés avec des acheteurs dans 40+ pays. Inscription 100% gratuite.</p>
+  <button class="btn-cta-big" onclick="openContact('seller')">
+    Commencer gratuitement
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+  </button>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="ft-grid">
+    <div>
+      <div class="ft-logo">
+        <div class="logo-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><ellipse cx="12" cy="12" rx="5" ry="9"/><path d="M12 3c-3 4-4 6-4 9" stroke-linecap="round"/></svg></div>
+        <span class="ft-brand">Track<span>OIL</span></span>
+      </div>
+      <p class="ft-desc">Connectons le Maroc au monde, une goutte d'or à la fois. La marketplace de référence pour l'huile d'olive marocaine premium.</p>
+      <div class="ft-badges">
+        <span class="ft-badge">ISO 22000</span>
+        <span class="ft-badge">COI Certified</span>
+        <span class="ft-badge">EU Export Ready</span>
+        <span class="ft-badge">🇲🇦 Made in Morocco</span>
+      </div>
+    </div>
+    <div>
+      <div class="ft-col-h">Plateforme</div>
+      <a class="ft-link" href="#">Explorer Producteurs</a>
+      <a class="ft-link" href="#">Catalogue Produits</a>
+      <a class="ft-link" href="#">Devenir Vendeur</a>
+      <a class="ft-link" href="#">Devenir Acheteur</a>
+    </div>
+    <div>
+      <div class="ft-col-h">Régions clés</div>
+      <a class="ft-link" href="#">Marrakech-Safi</a>
+      <a class="ft-link" href="#">Fès-Meknès</a>
+      <a class="ft-link" href="#">Souss-Massa</a>
+      <a class="ft-link" href="#">Tanger-Tétouan</a>
+      <a class="ft-link" href="#">Oriental</a>
+    </div>
+    <div>
+      <div class="ft-col-h">Contact</div>
+      <a class="ft-link" href="#">contact@trackoil.ma</a>
+      <a class="ft-link" href="#">+212 5XX-XXXXXX</a>
+      <a class="ft-link" href="#">Casablanca, Maroc</a>
+      <a class="ft-link" href="#" style="margin-top:12px;display:inline-flex;align-items:center;gap:6px">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2H3v16h5v4l4-4h5l4-4V2z"/></svg>
+        Support
+      </a>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <span>© 2025 TrackOIL Morocco. Tous droits réservés.</span>
+    <span>🇲🇦 Fierté marocaine · Export mondial</span>
+  </div>
+</footer>
+
+<!-- ══════════ PRODUCER PROFILE MODAL ══════════ -->
+<div id="pmodal">
+  <div class="pm-box">
+    <div class="pm-hero">
+      <img id="pm-img" src="" alt="">
+      <div class="pm-hero-ov"></div>
+      <button class="pm-back" onclick="closeProfile()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
+        Retour
+      </button>
+      <div class="pm-hero-info">
+        <div>
+          <div id="pm-badges" style="display:flex;gap:6px;margin-bottom:8px"></div>
+          <div class="pm-farm" id="pm-farm"></div>
+          <div class="pm-person" id="pm-person"></div>
+        </div>
+        <button class="btn-contact-pm" onclick="openContact('producer')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Contacter
+        </button>
+      </div>
+    </div>
+    <div class="pm-body">
+      <div class="pm-side">
+        <div style="margin-bottom:20px">
+          <div class="pm-sec-title">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            Informations
+          </div>
+          <div id="pm-info"></div>
+        </div>
+        <div style="margin-bottom:20px">
+          <div class="pm-sec-title">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            Certifications
+          </div>
+          <div id="pm-certs"></div>
+        </div>
+        <div>
+          <div class="pm-sec-title">⭐ Note globale</div>
+          <div id="pm-rating" style="display:flex;align-items:center;gap:8px"></div>
+        </div>
+      </div>
+      <div class="pm-main">
+        <p id="pm-desc" style="font-size:14px;color:var(--mute);line-height:1.75;margin-bottom:20px"></p>
+        <div class="pm-tabs">
+          <button class="pm-tab active" onclick="switchTab('products')">📦 Produits</button>
+          <button class="pm-tab" onclick="switchTab('reviews')">⭐ Avis</button>
+          <button class="pm-tab" onclick="switchTab('clients')">🏢 Clients</button>
+        </div>
+        <div id="tab-products"></div>
+        <div id="tab-reviews" style="display:none"></div>
+        <div id="tab-clients" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CONTACT MODAL ══════════ -->
+<div id="cmodal">
+  <div class="cm-box">
+    <h3 class="cm-h" id="cm-title">Contacter</h3>
+    <div id="cm-form">
+      <div class="fi-row">
+        <div><label class="fl">Nom</label><input class="fi" id="cf-name" placeholder="Votre nom"></div>
+        <div><label class="fl">Email</label><input class="fi" id="cf-email" type="email" placeholder="email@exemple.com"></div>
+      </div>
+      <label class="fl">Pays / Société</label>
+      <input class="fi" id="cf-co" placeholder="France / Mon Entreprise">
+      <label class="fl">Type de demande</label>
+      <select class="fi" id="cf-type" style="margin-bottom:12px">
+        <option>Demande d'échantillon</option>
+        <option>Demande de prix</option>
+        <option>Commande en gros</option>
+        <option>Partenariat</option>
+        <option>Autre</option>
+      </select>
+      <label class="fl">Message</label>
+      <textarea class="fi" id="cf-msg" rows="3" placeholder="Votre message…"></textarea>
+      <button class="btn-send" onclick="sendForm()">Envoyer le message</button>
+      <button class="btn-ann" onclick="closeContact()">Annuler</button>
+    </div>
+    <div class="cm-ok hidden" id="cm-ok">
+      <div class="cm-ok-icon">✅</div>
+      <div class="cm-ok-h">Message envoyé avec succès !</div>
+      <p class="cm-ok-p">Le producteur vous répondra dans les 24h.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══ DATA ═══
+const DATA = [
+  {id:1,name:"Hassan Benali",farm:"Domaine Benali",region:"Marrakech-Safi",rating:4.8,rcount:47,certified:true,types:["olive_oil","olives"],
+   desc:"Producteur de troisième génération de la plaine du Haouz. Notre famille cultive des oliviers Picholine Marocaine depuis 1952, produisant une huile d'olive extra vierge primée avec un profil fruité distinctif et une acidité exceptionnellement basse.",
+   photo:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=900&h=500&fit=crop",
+   clients:["Carrefour France","Monoprix Paris","Al Arabi Trading Dubai"],
+   products:[
+     {name:"Huile d'Olive Extra Vierge Premium",desc:"Pressée à froid, acidité < 0.3%. Notes d'amande verte et herbes fraîches. Médaille d'or 2023.",price:85,qty:"500L disponibles",type:"olive_oil",origin:"Marrakech-Safi",harvest:"2024",method:"1ère extraction à froid",photo:"https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&h=200&fit=crop"},
+     {name:"Olives de Table Picholine",desc:"Olives vertes cueillies à la main, marinées traditionnellement au citron confit et herbes aromatiques.",price:32,qty:"2 tonnes disponibles",type:"olives",origin:"Marrakech-Safi",harvest:"2024",method:"Saumure traditionnelle",photo:"https://images.unsplash.com/photo-1601370710462-a21e9e76d4b5?w=300&h=200&fit=crop"}
+   ],
+   revs:[{user:"Pierre Dubois",from:"France 🇫🇷",r:5,txt:"Qualité exceptionnelle, livraison rapide. Nos clients adorent cette huile pour notre restaurant étoilé."},{user:"Maria Santos",from:"Portugal 🇵🇹",r:5,txt:"Meilleure huile d'olive marocaine goûtée. Parfaite pour notre gamme premium."}]},
+  {id:2,name:"Fatima Ouazzani",farm:"Huilerie Ouazzani",region:"Fès-Meknès",rating:4.6,rcount:31,certified:true,types:["olive_oil"],
+   desc:"Productrice biologique certifiée du bassin de Meknès, capitale de l'huile d'olive marocaine. Notre moulin en pierre traditionnelle préserve tous les polyphénols et antioxydants naturels pour une huile d'exception.",
+   photo:"https://images.unsplash.com/photo-1542838132-92c53300491e?w=900&h=500&fit=crop",
+   clients:["Bio Planet Belgique","Whole Foods UK","Oliviers & Co Paris"],
+   products:[{name:"Huile Bio Moulin à Pierre",desc:"Certifiée bio, moulée sur pierre. Riche en polyphénols, arômes complexes d'herbes sauvages et fruits secs.",price:120,qty:"300L disponibles",type:"olive_oil",origin:"Fès-Meknès",harvest:"2024",method:"Moulin traditionnel en pierre",photo:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=300&h=200&fit=crop"}],
+   revs:[{user:"Jean-Marc Perrin",from:"Suisse 🇨🇭",r:5,txt:"Une huile extraordinaire avec une profondeur de saveur rare. Nous commandons régulièrement pour nos épiceries fines."}]},
+  {id:3,name:"Mohamed Ait Brahim",farm:"Coopérative Atlas Souss",region:"Souss-Massa",rating:4.9,rcount:63,certified:false,types:["olive_oil","olives"],
+   desc:"Coopérative de 45 petits agriculteurs dans la vallée du Souss. Ensemble nous entretenons 8 000 oliviers et produisons certaines des olives les plus savoureuses du Maroc avec des méthodes ancestrales.",
+   photo:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=900&h=500&fit=crop",
+   clients:["Marchés locaux Maroc","Restaurateurs Agadir","Export Espagne"],
+   products:[{name:"Olives Noires Beldi Séchées",desc:"Olives noires naturellement mûries au soleil, variété traditionnelle marocaine. Saveur intense et caractérielle.",price:28,qty:"5 tonnes disponibles",type:"olives",origin:"Souss-Massa",harvest:"2024",method:"Séchage naturel au soleil",photo:"https://images.unsplash.com/photo-1601370710462-a21e9e76d4b5?w=300&h=200&fit=crop"}],
+   revs:[{user:"Carmen López",from:"Espagne 🇪🇸",r:5,txt:"Des olives incroyables! Nous les importons depuis deux ans pour nos restaurants. Qualité constante et livraison fiable."}]},
+  {id:4,name:"Khalid Moussaoui",farm:"Terres d'Olive Tanger",region:"Tanger-Tétouan",rating:4.4,rcount:19,certified:true,types:["olive_oil"],
+   desc:"Installation moderne avec racines traditionnelles près de Tétouan. Nous produisons des huiles d'olive destinées aux marchés européens avec documentation de traçabilité complète et conforme aux normes UE.",
+   photo:"https://images.unsplash.com/photo-1611048267451-e6ed903d4a38?w=900&h=500&fit=crop",
+   clients:["Mercadona Espagne","Lidl Allemagne","Tesco UK"],
+   products:[{name:"EVOO Export Grade Europe",desc:"Huile d'olive 100% traçable répondant aux normes UE. Acidité 0.2%. Idéale pour importateurs européens exigeants.",price:95,qty:"1 000L disponibles",type:"olive_oil",origin:"Tanger-Tétouan",harvest:"2024",method:"Centrifugation 2 phases",photo:"https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&h=200&fit=crop"}],
+   revs:[]},
+  {id:5,name:"Aicha Bensouda",farm:"Ferme des Oliviers Atlas",region:"Béni Mellal-Khénifra",rating:4.7,rcount:28,certified:false,types:["olives","olive_oil"],
+   desc:"Ferme familiale dans les contreforts du Moyen Atlas. Nos olives bénéficient de la fraîcheur de l'altitude et des sols volcaniques riches, créant des profils de saveurs vraiment uniques et recherchés.",
+   photo:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900&h=500&fit=crop",
+   clients:["Distributeurs régionaux","Hypermarchés Marjane"],
+   products:[{name:"Mélange d'Olives Atlas Marinées",desc:"Mélange Picholine et Beldi marinées au citron confit, herbes aromatiques et épices du Moyen Atlas.",price:35,qty:"3 tonnes disponibles",type:"olives",origin:"Béni Mellal-Khénifra",harvest:"2024",method:"Marinade traditionnelle",photo:"https://images.unsplash.com/photo-1601370710462-a21e9e76d4b5?w=300&h=200&fit=crop"}],
+   revs:[{user:"Ahmed Nasser",from:"Émirats 🇦🇪",r:5,txt:"Les meilleures olives marinées trouvées sur le marché! Parfaites pour nos restaurants hôteliers 5 étoiles."}]},
+  {id:6,name:"Youssef Alaoui",farm:"Oriental Olive Estate",region:"Oriental",rating:4.5,rcount:22,certified:true,types:["olive_oil"],
+   desc:"Producteur de l'est du Maroc près d'Oujda. Notre climat aride produit des olives avec une concentration intense de saveurs et une teneur exceptionnellement élevée en polyphénols, très recherchée sur le marché santé.",
+   photo:"https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=900&h=500&fit=crop",
+   clients:["Marchés Jordanie","Gulf Distribution Co.","Export Moyen-Orient"],
+   products:[{name:"Huile Réserve Haute Polyphénols",desc:"Huile médicinale, polyphénols >500mg/kg. Récolte précoce. Idéale pour le marché santé et gourmet premium.",price:150,qty:"200L disponibles",type:"olive_oil",origin:"Oriental",harvest:"2024",method:"Récolte précoce pression à froid",photo:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=300&h=200&fit=crop"}],
+   revs:[]}
+];
+
+// ═══ STATE ═══
+let certF=false, curP=null;
+
+// ═══ STARS HTML ═══
+function starsH(r){return[1,2,3,4,5].map(i=>`<div class="s ${i<=Math.round(r)?'on':'off'}"></div>`).join('')}
+
+// ═══ RENDER CARD ═══
+function renderCard(p){
+  return `<div class="pcard" onclick="openProfile(${p.id})">
+    <div class="pcard-img">
+      <img src="${p.photo}" alt="${p.farm}" loading="lazy">
+      <div class="pcard-ov"></div>
+      <div class="pcard-tl">
+        ${p.certified?`<span class="bdg-v"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Vérifié</span>`:''}
+        ${!p.certified&&p.rating>=4.5?'<span class="bdg-c">Communauté ⭐</span>':''}
+      </div>
+      <div class="pcard-tr">
+        ${p.types.includes('olive_oil')?'<span class="type-tag">🫙 Huile</span>':''}
+        ${p.types.includes('olives')?'<span class="type-tag">🫒 Olives</span>':''}
+      </div>
+    </div>
+    <div class="pcard-body">
+      <div class="pcard-name">${p.farm}</div>
+      <div class="pcard-person">${p.name}</div>
+      <div class="pcard-loc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>${p.region}</div>
+      <div class="pcard-desc">${p.desc}</div>
+      <div class="stars-row"><div class="stars">${starsH(p.rating)}</div><span class="rating-n">${p.rating}</span><span class="rating-c">(${p.rcount} avis)</span></div>
+      <div class="pcard-foot">
+        <button class="btn-prof" onclick="event.stopPropagation();openProfile(${p.id})">Voir le profil</button>
+        <button class="btn-fav" onclick="event.stopPropagation();this.classList.toggle('on')" title="Sauvegarder">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ═══ FILTER ═══
+function filterP(){
+  const q=document.getElementById('fsearch').value.toLowerCase();
+  const reg=document.getElementById('freg').value;
+  const tp=document.getElementById('ftype').value;
+  const res=DATA.filter(p=>{
+    if(q&&!p.name.toLowerCase().includes(q)&&!p.farm.toLowerCase().includes(q)&&!p.region.toLowerCase().includes(q))return false;
+    if(reg&&p.region!==reg)return false;
+    if(certF&&!p.certified)return false;
+    if(tp&&!p.types.includes(tp))return false;
+    return true;
+  });
+  document.getElementById('pgrid').innerHTML=res.map(renderCard).join('');
+  document.getElementById('no-res').classList.toggle('hidden',res.length>0);
+}
+function toggleCert(){
+  certF=!certF;
+  const b=document.getElementById('fcert');
+  b.classList.toggle('on',certF);
+  filterP();
+}
+
+// ═══ PROFILE ═══
+function openProfile(id){
+  curP=DATA.find(p=>p.id===id);
+  document.getElementById('pm-img').src=curP.photo;
+  document.getElementById('pm-farm').textContent=curP.farm;
+  document.getElementById('pm-person').textContent=curP.name;
+  document.getElementById('pm-desc').textContent=curP.desc;
+  document.getElementById('pm-badges').innerHTML=
+    (curP.certified?`<span class="bdg-v"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Vérifié</span>`:'')+
+    (!curP.certified&&curP.rating>=4.5?'<span class="bdg-c">Approuvé Communauté</span>':'');
+  document.getElementById('pm-info').innerHTML=
+    `<div class="pm-info-row"><span class="pm-info-lbl">Région</span><span class="pm-info-val">${curP.region}</span></div>
+     <div class="pm-info-row"><span class="pm-info-lbl">Produits</span><span class="pm-info-val">${curP.types.map(t=>t==='olive_oil'?"Huile d'Olive":"Olives").join(', ')}</span></div>
+     <div class="pm-info-row"><span class="pm-info-lbl">Avis</span><span class="pm-info-val">${curP.rcount} clients</span></div>`;
+  document.getElementById('pm-certs').innerHTML=curP.certified
+    ?`<div class="cert-ok"><span>✓ ISO 22000 Sécurité Alimentaire</span><span>✓ Certifié Export UE</span></div>`
+    :`<div class="cert-no">✨ Producteur Approuvé par la Communauté TrackOIL</div>`;
+  document.getElementById('pm-rating').innerHTML=`<div class="stars">${starsH(curP.rating)}</div><span style="font-weight:700;color:var(--txt2)">${curP.rating}</span><span style="font-size:12px;color:var(--mute)">(${curP.rcount})</span>`;
+  switchTab('products');
+  document.getElementById('pmodal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeProfile(){
+  document.getElementById('pmodal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function switchTab(t){
+  ['products','reviews','clients'].forEach(x=>{document.getElementById('tab-'+x).style.display=x===t?'block':'none'});
+  document.querySelectorAll('.pm-tab').forEach((b,i)=>b.classList.toggle('active',['products','reviews','clients'][i]===t));
+  const p=curP;
+  if(t==='products')
+    document.getElementById('tab-products').innerHTML=p.products.map(pr=>`
+      <div class="pr-row">
+        <img src="${pr.photo}" alt="${pr.name}" loading="lazy">
+        <div class="pr-row-info" style="flex:1;min-width:0">
+          <div class="pr-name">${pr.name}</div>
+          <div class="pr-desc">${pr.desc}</div>
+          <div class="pr-tags">
+            <span class="ptag ptag-g">📍 ${pr.origin}</span>
+            <span class="ptag ptag-y">📅 Récolte ${pr.harvest}</span>
+            <span class="ptag ptag-b">💧 ${pr.method}</span>
+          </div>
+          <div style="font-size:11px;color:var(--mute)">${pr.qty}</div>
+        </div>
+        <div style="flex-shrink:0;text-align:right">
+          <div class="pr-price">${pr.price} <span style="font-size:12px;font-weight:400;color:var(--mute)">MAD/kg</span></div>
+          <button class="btn-devis" onclick="openContact('producer')">Demander devis</button>
+        </div>
+      </div>`).join('');
+  if(t==='reviews')
+    document.getElementById('tab-reviews').innerHTML=p.revs.length
+      ?p.revs.map(r=>`<div class="rev-item"><div class="rev-hd"><div><div class="rev-user">${r.user}</div><div class="rev-from">${r.from}</div></div><div class="stars">${starsH(r.r)}</div></div><div class="rev-txt">${r.txt}</div></div>`).join('')
+      :`<div style="text-align:center;padding:48px;color:var(--mute)"><div style="font-size:36px;margin-bottom:10px">⭐</div><p>Pas encore d'avis</p></div>`;
+  if(t==='clients')
+    document.getElementById('tab-clients').innerHTML=`<div class="clients-grid">${p.clients.map(c=>`<div class="client-card"><span>🏢</span><span class="client-name">${c}</span></div>`).join('')}</div>`;
+}
+
+// ═══ CONTACT ═══
+function openContact(type){
+  const titles={producer:'Contacter le producteur',seller:'Devenir Vendeur sur TrackOIL',signin:'Connexion à TrackOIL'};
+  document.getElementById('cm-title').textContent=titles[type]||'Contacter';
+  document.getElementById('cm-form').classList.remove('hidden');
+  document.getElementById('cm-ok').classList.add('hidden');
+  document.getElementById('cmodal').classList.add('open');
+}
+function closeContact(){document.getElementById('cmodal').classList.remove('open')}
+function sendForm(){
+  document.getElementById('cm-form').classList.add('hidden');
+  document.getElementById('cm-ok').classList.remove('hidden');
+  setTimeout(closeContact,2600);
+}
+
+// ═══ LANG ═══
+function toggleDD(){document.getElementById('ldd').classList.toggle('open')}
+function setLang(l,label){
+  document.getElementById('lcur').textContent=label;
+  document.querySelectorAll('.lang-opt').forEach(b=>b.classList.toggle('sel',b.textContent.trim().startsWith(label.slice(0,2))));
+  document.getElementById('ldd').classList.remove('open');
+}
+
+// ═══ MOBILE MENU ═══
+function toggleMobileMenu(){
+  const m=document.getElementById('mmenu');
+  m.style.display=m.style.display==='flex'?'none':'flex';
+}
+
+// ═══ SCROLL ═══
+function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+window.addEventListener('scroll',()=>{
+  const n=document.getElementById('nav');
+  const s=window.scrollY>55;
+  n.classList.toggle('scrolled',s);
+  n.classList.toggle('top',!s);
+});
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#lbtn')&&!e.target.closest('#ldd'))document.getElementById('ldd').classList.remove('open');
+  if(e.target===document.getElementById('pmodal'))closeProfile();
+  if(e.target===document.getElementById('cmodal'))closeContact();
+});
+
+// ═══ SCROLL ANIMATIONS ═══
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}})
+},{threshold:.12});
+document.querySelectorAll('.fade-up').forEach((el,i)=>{el.style.transitionDelay=`${(i%4)*0.1}s`;obs.observe(el)});
+
+// ═══ INIT ═══
+filterP();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "trackoil",
+  "version": "1.0.0",
+  "description": "TrackOIL - Moroccan Olive Oil Marketplace",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {}
+}
